@@ -1,161 +1,55 @@
-/* ================= MOBILE MENU ================= */
+(() => {
+  'use strict';
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+  /* ---------- Menu mobile ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
 
-menuBtn.addEventListener("click", () => {
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
 
-    navLinks.classList.toggle("active");
-
-});
-
-
-/* Fermer le menu après avoir cliqué sur un lien */
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
-
-    });
-
-});
-
-
-/* ================= TYPING EFFECT ================= */
-
-const typingElement = document.getElementById("typing");
-
-const words = [
-    "Web Developer",
-    "Software Developer",
-    "Problem Solver",
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-
-let deleting = false;
-
-
-function typeEffect() {
-
-    const currentWord = words[wordIndex];
-
-    if (!deleting) {
-
-        typingElement.textContent =
-            currentWord.substring(0, charIndex + 1);
-
-        charIndex++;
-
-        if (charIndex === currentWord.length) {
-
-            deleting = true;
-
-            setTimeout(typeEffect, 1500);
-
-            return;
-        }
-
-    } else {
-
-        typingElement.textContent =
-            currentWord.substring(0, charIndex - 1);
-
-        charIndex--;
-
-        if (charIndex === 0) {
-
-            deleting = false;
-
-            wordIndex++;
-
-            if (wordIndex >= words.length) {
-                wordIndex = 0;
-            }
-
-        }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
     }
+  });
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('open') && !e.target.closest('.header')) setMenu(false);
+  });
+  // Si on repasse en affichage large, on referme le menu
+  window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-    setTimeout(typeEffect, deleting ? 50 : 100);
-}
+  /* ---------- Lien actif dans la navigation ---------- */
+  const links = [...document.querySelectorAll('.nav a:not(.nav-cta)')];
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
 
-typeEffect();
-
-
-/* ================= SCROLL ANIMATION ================= */
-
-const elements = document.querySelectorAll(
-    ".section, .hero-content, .hero-visual"
-);
-
-
-const observer = new IntersectionObserver(
-
-    (entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("show");
-
-            }
-
-        });
-
-    },
-
-    {
-        threshold: 0.12
-    }
-
-);
-
-
-elements.forEach(element => {
-
-    observer.observe(element);
-
-});
-
-
-/* ================= ACTIVE NAV ================= */
-
-const sections = document.querySelectorAll("section");
-
-const links = document.querySelectorAll(".nav-links a");
-
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-
-            current = section.getAttribute("id");
-
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = byId.get(entry.target.id);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
         }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
 
+    byId.forEach((_, id) => {
+      const section = document.getElementById(id);
+      if (section) spy.observe(section);
     });
+  }
 
-
-    links.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
+  /* ---------- Année du pied de page ---------- */
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();

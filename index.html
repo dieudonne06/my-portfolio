@@ -2,430 +2,317 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKPASSOU Gnanta Achahame | Développeur web, étudiant en informatique</title>
+  <meta name="description"
+    content="Portfolio d'AKPASSOU Gnanta Achahame, étudiant en informatique et développeur web (PHP, Laravel, JavaScript).">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
 
-    <title>AKPASSOU — Développeur</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="AKPASSOU Gnanta Achahame | Développeur web">
+  <meta property="og:description"
+    content="Étudiant en informatique et développeur web (PHP, Laravel, JavaScript). Découvrez mes projets et contactez-moi.">
 
-    <meta name="description"
-        content="Portfolio de AKPASSOU, développeur passionné par le web, les applications et les nouvelles technologies.">
-
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- ================= NAVBAR ================= -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#accueil">Akpassou</a>
 
-    <header class="header">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path class="bars" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="cross" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
 
-        <nav class="navbar">
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact" class="nav-cta">Me contacter</a>
+      </nav>
+    </div>
+  </header>
 
-            <button class="menu-btn" id="menuBtn">
-                ☰
-            </button>
+  <main id="contenu">
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Accueil</a></li>
-                <li><a href="#about">À propos</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="images/hero-bg.webp" srcset="images/hero-bg-1200.webp 1200w, images/hero-bg.webp 1920w"
+        sizes="100vw" width="1920" height="1191" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-wash" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status"><span class="dot" aria-hidden="true"></span>Disponible</p>
+
+          <h1 id="hero-title">
+            <span class="surname">AKPASSOU</span>
+            <span class="given">Gnanta Achahame</span>
+          </h1>
+
+          <p class="role">Développeur web et étudiant en informatique</p>
+
+          <p class="hero-text">
+            Je conçois des applications web modernes, fonctionnelles et adaptées aux besoins réels des utilisateurs.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn btn-secondary">Me contacter</a>
+          </div>
+
+          <ul class="socials">
+            <li>
+              <a href="https://github.com/styles2006-del" target="_blank" rel="noopener">GitHub<span class="sr-only">
+                  (nouvel onglet)</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg></a>
+            </li>
+            <li>
+              <!-- TODO : remplace par l'URL de ton profil LinkedIn (aussi dans la section Contact) -->
+              <a href="https://www.linkedin.com/in/dieudonn%C3%A9-akpassou-840513412/" target="_blank"
+                rel="noopener">LinkedIn<span class="sr-only">
+                  (nouvel onglet)</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg></a>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="portrait">
+          <img src="images/portrait.webp" srcset="images/portrait-480.webp 480w, images/portrait.webp 840w"
+            sizes="(max-width: 800px) 220px, 380px" width="840" height="1050"
+            alt="Portrait d'AKPASSOU Gnanta Achahame, en costume, lunettes de vue" fetchpriority="high"
+            decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="section" aria-labelledby="apropos-title">
+      <div class="container">
+        <h2 id="apropos-title">Un développeur qui aime construire.</h2>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Étudiant en informatique, je développe des applications web de bout en bout : l'interface, la logique
+              côté serveur et la base de données. J'aime partir d'un besoin concret pour arriver à une solution
+              simple, rapide et agréable à utiliser.
+            </p>
+            <a href="#contact" class="link">Discutons d'un projet</a>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt>Formation</dt>
+              <dd>Licence en informatique</dd>
+            </div>
+            <div>
+              <dt>Apprentissage</dt>
+              <dd>2+ ans de développement web</dd>
+            </div>
+            <div>
+              <dt>Projets</dt>
+              <dd>4+ réalisés, dont 3 présentés ici</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" class="section section-alt" aria-labelledby="competences-title">
+      <div class="container">
+        <h2 id="competences-title">Les technologies que j'utilise.</h2>
+
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Interface</h3>
+            <ul>
+              <li><strong>HTML5</strong><span>Structure sémantique et accessible</span></li>
+              <li><strong>CSS3</strong><span>Interfaces modernes et responsive</span></li>
+              <li><strong>JavaScript</strong><span>Interactions et logique côté client</span></li>
             </ul>
+          </div>
 
-        </nav>
+          <div class="skill-group">
+            <h3>Programmation et données</h3>
+            <ul>
+              <li><strong>PHP</strong><span>Développement back-end</span></li>
+              <li><strong>Laravel</strong><span>Applications web structurées</span></li>
+              <li><strong>Java</strong><span>Programmation orientée objet</span></li>
+              <li><strong>Python</strong><span>Scripts et algorithmique</span></li>
+              <li><strong>Bases de données</strong><span>Modélisation et gestion des données</span></li>
+            </ul>
+          </div>
 
-    </header>
+          <div class="skill-group">
+            <h3>Outils et conception</h3>
+            <ul>
+              <li><strong>Git</strong><span>Suivi des versions du code</span></li>
+              <li><strong>GitHub</strong><span>Hébergement du code et collaboration</span></li>
+              <li><strong>UML</strong><span>Modélisation et conception de logiciels</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- PROJETS -->
+    <section id="projets" class="section" aria-labelledby="projets-title">
+      <div class="container">
+        <h2 id="projets-title">Quelques projets dont je suis fier.</h2>
 
-    <main>
+        <div class="projects">
 
-        <!-- ================= HERO ================= -->
-
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-
-                <p class="hero-intro">
-                    Bonjour, je suis
-                </p>
-
-                <h1>
-                    AKPASSOU Gnanta Achahame<span>.</span>
-                </h1>
-
-                <h2>
-                    Développeur
-                    <span class="typing" id="typing"></span>
-                </h2>
-
-                <p class="hero-description">
-                    Je conçois des applications web modernes,
-                    performantes et intuitives en transformant
-                    des idées en solutions digitales.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projects" class="btn primary">
-                        Voir mes projets
-                    </a>
-
-                    <a href="#contact" class="btn secondary">
-                        Me contacter
-                    </a>
-
-                </div>
-
+          <article class="project">
+            <a class="project-media" href="https://hotelerie.siriusdigital.tech/" target="_blank" rel="noopener"
+              tabindex="-1" aria-hidden="true">
+              <img src="images/projet-hotel.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="project-body">
+              <p class="project-kind">Application web</p>
+              <h3>Gestion hôtelière</h3>
+              <p>Application web pour gérer les réservations, les clients et les services d'un hôtel.</p>
+              <ul class="tags" aria-label="Technologies">
+                <li>PHP</li>
+                <li>Laravel</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+              <a class="link" href="https://hotelerie.siriusdigital.tech/" target="_blank" rel="noopener">Voir le site
+                en ligne<span class="sr-only"> (Gestion hôtelière, nouvel onglet)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg></a>
             </div>
+          </article>
 
-
-            <!-- PHOTO DE PROFIL -->
-
-            <div class="profile-container">
-
-                <div class="profile-glow"></div>
-
-                <div class="profile-image">
-
-                    <img src="images/profile.jpeg" alt="Photo de Stiles">
-
-                </div>
-
-                <div class="profile-decoration"></div>
-
+          <article class="project">
+            <a class="project-media" href="https://github.com/styles2006-del/E-COMMERCE-APP-LARAVEL" target="_blank"
+              rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/projet-ecommerce.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="project-body">
+              <p class="project-kind">E-commerce</p>
+              <h3>Application web d'e-commerce</h3>
+              <p>Application web permettant d'acheter des produits en ligne, de gérer son panier et de passer des
+                commandes.</p>
+              <ul class="tags" aria-label="Technologies">
+                <li>PHP</li>
+                <li>Laravel</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <a class="link" href="https://github.com/styles2006-del/E-COMMERCE-APP-LARAVEL" target="_blank"
+                rel="noopener">Voir le code sur GitHub<span class="sr-only"> (Application web de météo, nouvel
+                  onglet)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg></a>
             </div>
+          </article>
 
-        </section>
-
-        <!-- ================= ABOUT ================= -->
-
-        <section class="section about" id="about">
-
-            <div class="section-title">
-                <span>01.</span>
-                <h2>À propos</h2>
+          <!-- TODO : la capture de ce projet montre une application météo, alors que le texte d'origine
+               parlait d'« AI Poster Generator ». Adapte le titre, la description et les tags si besoin,
+               et ajoute un lien (site ou GitHub) quand il existe. -->
+          <article class="project">
+            <div class="project-media" aria-hidden="true">
+              <img src="images/projet-meteo.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
             </div>
-
-            <div class="about-grid">
-
-                <div class="about-text">
-
-                    <p>
-                        Je suis un développeur passionné par la création
-                        d'applications et de solutions numériques.
-                    </p>
-
-                    <p>
-                        J'aime comprendre les problèmes, concevoir des
-                        architectures propres et transformer des concepts
-                        en produits fonctionnels.
-                    </p>
-
-                    <p>
-                        Actuellement, je développe mes compétences dans
-                        plusieurs technologies du web et du développement
-                        logiciel.
-                    </p>
-
-                </div>
-
-                <div class="about-card">
-
-                    <div class="about-icon">
-                        &lt;/&gt;
-                    </div>
-
-                    <h3>Développeur passionné</h3>
-
-                    <p>
-                        Toujours en train d'apprendre,
-                        expérimenter et créer.
-                    </p>
-
-                </div>
-
+            <div class="project-body">
+              <p class="project-kind">Application web</p>
+              <h3>Prévisions météo</h3>
+              <p>Application web qui affiche la météo du jour et les prévisions sur plusieurs jours pour la ville
+                recherchée, à partir des données d'OpenWeatherMap.</p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Web</li>
+                <li>API OpenWeatherMap</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <a class="link" href="https://github.com/styles2006-del/meteoApp" target="_blank"
+                rel="noopener">Voir le code sur GitHub<span class="sr-only"> (Application web d'e-commerce, nouvel
+                  onglet)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg></a>
             </div>
+          </article>
 
-        </section>
+        </div>
+      </div>
+    </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="contact-title">Un projet, un stage ? Parlons-en.</h2>
+            <p>Disponible pour discuter d'une idée, d'un projet ou d'une opportunité de stage. Je réponds par email
+              ou par téléphone.</p>
+            <a class="btn btn-primary"
+              href="mailto:dieudonneakpassou04@gmail.com?subject=Contact%20depuis%20votre%20portfolio">Envoyer un
+              message</a>
+          </div>
 
-        <!-- ================= SKILLS ================= -->
-
-        <section class="section skills" id="skills">
-
-            <div class="section-title">
-                <span>02.</span>
-                <h2>Compétences</h2>
+          <dl class="contact-info">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:dieudonneakpassou04@gmail.com">dieudonneakpassou04@gmail.com</a></dd>
             </div>
-
-            <div class="skills-grid">
-
-                <div class="skill-card">
-                    <div class="skill-number">01</div>
-                    <h3>Frontend</h3>
-
-                    <div class="tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Responsive Design</span>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-number">02</div>
-                    <h3>Backend</h3>
-
-                    <div class="tags">
-                        <span>PHP</span>
-                        <span>Java</span>
-                        <span>SQL</span>
-                        <span>Python</span>
-                        <span>Laravel</span>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-number">03</div>
-                    <h3>Outils</h3>
-
-                    <div class="tags">
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>VS Code</span>
-                        <span>Linux</span>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-number">04</div>
-                    <h3>Conception</h3>
-
-                    <div class="tags">
-                        <span>UML</span>
-                        <span>Base de données</span>
-                        <span>SQL</span>
-                    </div>
-                </div>
-
+            <div>
+              <dt>Téléphone</dt>
+              <dd><a href="tel:+22871397764">+228 71 39 77 64</a></dd>
             </div>
-
-        </section>
-
-
-        <section class="section projects" id="projects">
-
-            <div class="section-title">
-                <span>03.</span>
-                <h2>Mes projets</h2>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/styles2006-del" target="_blank"
+                  rel="noopener">github.com/styles2006-del<span class="sr-only"> (nouvel onglet)</span></a></dd>
             </div>
-
-
-            <div class="projects-grid">
-
-
-                <!-- ================= PROJET 1 ================= -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/image2.png" alt="Capture d'écran de mon projet E-learning">
-
-                        <div class="project-overlay">
-
-                            <a href="https://github.com/styles2006-del/E-COMMERCE-APP-LARAVEL" class="project-view">
-                                Voir le projet ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-content">
-
-                        <p class="project-category">
-                            Application web
-                        </p>
-
-                        <h3>
-                            Application de E-Commerce
-                        </h3>
-
-                        <p>
-                            Application web permettant aux utilisateurs
-                            d'acheter des produits en ligne, de gérer
-                            leur panier et de passer des commandes.
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>PHP</span>
-                            <span>Laravel</span>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-
-                <!-- ================= PROJET 2 ================= -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/image1.png" alt="Capture d'écran de mon projet de gestion hôtelière">
-
-                        <div class="project-overlay">
-
-                            <a href="https://hotelerie.siriusdigital.tech/" class="project-view">
-                                Voir le projet ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-content">
-
-                        <p class="project-category">
-                            Application de gestion
-                        </p>
-
-                        <h3>
-                            Gestion hôtelière
-                        </h3>
-
-                        <p>
-                            Application permettant de gérer les
-                            réservations, les clients, les chambres
-                            et les services d'un hôtel.
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span>Laravel</span>
-                            <span>PHP</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- ================= PROJET 3 ================= -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/image3.png" alt="Capture d'écran du projet School Management">
-
-                        <div class="project-overlay">
-
-                            <a href="#" class="project-view">
-                                Voir le projet ↗
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-content">
-
-                        <p class="project-category">
-                            Application web
-                        </p>
-
-                        <h3>
-                            Application de prévision météorologique
-                        </h3>
-
-                        <p>
-                            Application destinée à fournir des prévisions météorologiques précises et à jour.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>API</span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
+            <div>
+              <dt>LinkedIn</dt>
+              <!-- TODO : remplace par l'URL de ton profil LinkedIn -->
+              <dd><a href="https://www.linkedin.com/in/dieudonn%C3%A9-akpassou-840513412/" target="_blank"
+                  rel="noopener">linkedin.com<span class="sr-only"> (nouvel onglet)</span></a></dd>
             </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        </section>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> AKPASSOU Gnanta Achahame</p>
+      <a href="#accueil">Retour en haut</a>
+    </div>
+  </footer>
 
-
-        <!-- ================= CONTACT ================= -->
-
-        <section class="section contact" id="contact">
-
-            <div class="contact-container">
-
-                <p class="contact-number">
-                    04.
-                </p>
-
-                <h2>
-                    Travaillons ensemble.
-                </h2>
-
-                <p>
-                    Tu as un projet, une idée ou une opportunité ?
-                    N'hésite pas à me contacter.
-                </p>
-
-                <a href="mailto:dieudonneakpassou04@gmail.com" class="btn primary">
-                    Envoyer un message
-                </a>
-
-                <div class="socials">
-
-                    <a href="https://github.com/styles2006-del/" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/dieudonn%C3%A9-akpassou-840513412/" target="_blank">LinkedIn</a>
-                    <a href="https://x.com/sadehvrw" target="_blank">Twitter</a>   
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer>
-
-        <p>
-            Designed & built by <strong>AKPASSOU Gnanta Achahame</strong>
-        </p>
-    </footer>
-
-
-    <script src="script.js"></script>
-
+  <script src="script.js" defer></script>
 </body>
 
 </html>
