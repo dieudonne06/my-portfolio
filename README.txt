@@ -1,24 +1,38 @@
 # Portfolio développeur : AKPASSOU Gnanta Achahame
 
+Site portfolio statique (HTML, CSS, JavaScript), sans dépendance ni étape de build.
+
 ## Tester en local
 Ouvre `index.html` dans ton navigateur.
+Pour un rendu fidèle (polices, images), tu peux aussi lancer un petit serveur local :
+
+```bash
+python3 -m http.server 8000
+```
+
+puis ouvrir http://localhost:8000
 
 ## Mettre en ligne sur Netlify
 1. Décompresse le dossier.
 2. Va sur https://app.netlify.com/drop et glisse-y le dossier (ou relie ton dépôt GitHub).
 
-## Contact
-Le bouton « Envoyer un message » ouvre l'application email du visiteur avec ton adresse et un objet déjà remplis (lien `mailto:`).
-Ton adresse est aussi affichée en clair pour ceux qui n'ont pas d'application email configurée.
-Pour changer l'adresse ou l'objet : cherche `mailto:` dans `index.html`.
+## Direction artistique
+Interface sombre et cinématographique inspirée de studios créatifs comme Hamol Studio :
+typographie fine et très grande, sections numérotées (`À PROPOS / 01`), filets lumineux,
+boutons pilule, grain photographique discret et accents vert menthe.
 
-## À compléter (repères TODO dans index.html)
-- Ton lien LinkedIn : cherche `linkedin.com` (2 endroits : accueil et contact).
-- Le lien GitHub `github.com/styles2006-del` a été déduit de l'URL de ton projet e-commerce : vérifie-le.
-- Projet « Prévisions météo » : vérifie le titre, la description et les tags, et ajoute un lien si tu en as un.
+La photo d'ambiance d'origine (`images/hero-bg.webp`) est conservée dans l'accueil, avec un
+traitement plus sombre et désaturé pour laisser respirer le texte. Le portrait est entouré
+d'une orbite animée, en écho aux scènes spatiales du site de référence.
 
-## Personnaliser
-- Couleurs : bloc `:root` en haut de `style.css`.
-- Textes et liens : `index.html`.
-- Images : dossier `images/` (format WebP conseillé, 1320 x 660 px pour les captures de projets).
-- Polices : Bricolage Grotesque et Inter, auto-hébergées dans `fonts/` (licence SIL OFL).
+## Structure de la page
+1. **Accueil** : nom, rôle, disponibilité, portrait et orbite.
+2. **Index des projets** : trois lignes numérotées qui mènent aux projets.
+3. **Bandeau technologies** : défilement continu.
+4. **À propos / 01**, **Compétences / 02**, **Projets / 03**, **Contact / 04**.
+
+Dans **Projets / 03**, une galerie 3D précède la liste détaillée : trois cartes en orbite
+autour d'un noyau lumineux. Elle tourne seule, se met en pause au survol, se manipule au
+glisser-déposer, au clavier (flèches gauche/droite) ou avec les boutons précédent / suivant.
+Un clic sur une carte mène au projet détaillé correspondant.
+

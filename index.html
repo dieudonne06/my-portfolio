@@ -7,8 +7,8 @@
   <title>AKPASSOU Gnanta Achahame | Développeur web, étudiant en informatique</title>
   <meta name="description"
     content="Portfolio d'AKPASSOU Gnanta Achahame, étudiant en informatique et développeur web (PHP, Laravel, JavaScript).">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -17,22 +17,26 @@
     content="Étudiant en informatique et développeur web (PHP, Laravel, JavaScript). Découvrez mes projets et contactez-moi.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <header class="header">
+  <span class="grain" aria-hidden="true"></span>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="header" id="header">
     <div class="header-inner">
-      <a class="logo" href="#accueil">Akpassou</a>
+      <a class="logo" href="#accueil" aria-label="Akpassou — retour à l'accueil">
+        <span class="logo-mark" aria-hidden="true">A</span>
+        <span class="logo-text">Akpassou</span>
+      </a>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" aria-hidden="true">
-          <path class="bars" d="M4 7h16M4 12h16M4 17h16" />
-          <path class="cross" d="M6 6l12 12M18 6L6 18" />
-        </svg>
+        <span class="menu-box" aria-hidden="true"><span></span><span></span></span>
       </button>
 
       <nav class="nav" id="nav" aria-label="Navigation principale">
@@ -48,45 +52,66 @@
 
     <!-- ACCUEIL -->
     <section id="accueil" class="hero" aria-labelledby="hero-title">
-      <img class="hero-bg" src="images/hero-bg.webp" srcset="images/hero-bg-1200.webp 1200w, images/hero-bg.webp 1920w"
-        sizes="100vw" width="1920" height="1191" alt="" fetchpriority="high" decoding="async">
-      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-decor" aria-hidden="true">
+        <img class="hero-bg" src="images/hero-bg.webp"
+          srcset="images/hero-bg-1200.webp 1200w, images/hero-bg.webp 1920w" sizes="100vw" width="1920"
+          height="1191" alt="" fetchpriority="high" decoding="async">
+        <span class="hero-wash"></span>
+        <span class="hero-grid"></span>
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <span class="hero-spotlight" id="heroSpotlight"></span>
+      </div>
 
-      <div class="hero-inner">
+      <div class="hero-inner container">
         <div class="hero-copy">
-          <p class="status"><span class="dot" aria-hidden="true"></span>Disponible</p>
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Développeur créatif <span class="sep" aria-hidden="true">—</span> Portfolio 2026
+          </p>
+
+          <p class="status">
+            <span class="dot" aria-hidden="true"></span>
+            Disponible pour un stage ou un projet
+          </p>
 
           <h1 id="hero-title">
-            <span class="surname">AKPASSOU</span>
-            <span class="given">Gnanta Achahame</span>
+            <span class="line"><span class="surname">AKPASSOU</span></span>
+            <span class="line line-sub"><span class="given">Gnanta Achahame</span></span>
           </h1>
 
-          <p class="role">Développeur web et étudiant en informatique</p>
+          <p class="role">Développeur web <span class="role-sep" aria-hidden="true">·</span><span class="sr-only"> et
+              </span>étudiant en informatique</p>
 
           <p class="hero-text">
             Je conçois des applications web modernes, fonctionnelles et adaptées aux besoins réels des utilisateurs.
           </p>
 
           <div class="hero-actions">
-            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-            <a href="#contact" class="btn btn-secondary">Me contacter</a>
+            <a href="#projets" class="btn btn-primary" data-magnetic>
+              Voir mes projets
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-magnetic>Me contacter</a>
           </div>
 
           <ul class="socials">
             <li>
               <a href="https://github.com/styles2006-del" target="_blank" rel="noopener">GitHub<span class="sr-only">
                   (nouvel onglet)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M8 7h9v9" />
                 </svg></a>
             </li>
             <li>
-              <!-- TODO : remplace par l'URL de ton profil LinkedIn (aussi dans la section Contact) -->
               <a href="https://www.linkedin.com/in/dieudonn%C3%A9-akpassou-840513412/" target="_blank"
-                rel="noopener">LinkedIn<span class="sr-only">
-                  (nouvel onglet)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                rel="noopener">LinkedIn<span class="sr-only"> (nouvel onglet)</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M8 7h9v9" />
                 </svg></a>
@@ -94,42 +119,144 @@
           </ul>
         </div>
 
-        <figure class="portrait">
-          <img src="images/portrait.webp" srcset="images/portrait-480.webp 480w, images/portrait.webp 840w"
-            sizes="(max-width: 800px) 220px, 380px" width="840" height="1050"
-            alt="Portrait d'AKPASSOU Gnanta Achahame, en costume, lunettes de vue" fetchpriority="high"
-            decoding="async">
-        </figure>
+        <div class="hero-visual">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="orbit-system" aria-hidden="true">
+              <span class="orbit-ring"><span></span></span>
+              <span class="orbit-ring orbit-ring-2"><span></span></span>
+            </div>
+
+            <span class="portrait-glow" aria-hidden="true"></span>
+
+            <figure class="portrait">
+              <img src="images/portrait.webp" srcset="images/portrait-480.webp 480w, images/portrait.webp 840w"
+                sizes="(max-width: 980px) 330px, 400px" width="840" height="1050"
+                alt="Portrait d'AKPASSOU Gnanta Achahame, en costume, lunettes de vue" fetchpriority="high"
+                decoding="async">
+            </figure>
+
+            <span class="float-chip chip-a" aria-hidden="true"><span class="chip-icon">PHP</span>Laravel</span>
+            <span class="float-chip chip-b" aria-hidden="true"><strong>2+ ans</strong><span>de code</span></span>
+            <span class="float-chip chip-c" aria-hidden="true"><span class="dot"></span>Disponible</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bar container">
+        <p class="hero-meta">Basé au Togo <span aria-hidden="true">·</span> UTC+0</p>
+
+        <a class="scroll-cue" href="#index">
+          <span class="scroll-cue-label">Défiler pour explorer</span>
+          <span class="scroll-line" aria-hidden="true"><span></span></span>
+        </a>
+
+        <p class="hero-meta hero-meta-right"><span class="dot" aria-hidden="true"></span>Stage · Projet · Alternance</p>
       </div>
     </section>
 
+    <!-- INDEX DES PROJETS -->
+    <section id="index" class="work-index" aria-labelledby="index-title">
+      <div class="container">
+        <div class="work-index-head" data-reveal>
+          <p class="eyebrow">Sélection <span class="slash" aria-hidden="true">/</span> 03</p>
+          <h2 id="index-title" class="sr-only">Index des projets sélectionnés</h2>
+          <p class="work-index-note">Trois projets récents, pensés de l'interface à la base de données.</p>
+        </div>
+
+        <ol class="work-list" data-stagger>
+          <li data-reveal>
+            <a class="work-row" href="#projet-hotel">
+              <span class="work-num" aria-hidden="true">01</span>
+              <span class="work-name">Gestion hôtelière</span>
+              <span class="work-cat">Application web</span>
+              <span class="work-status">En ligne</span>
+              <svg class="work-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="work-row" href="#projet-ecommerce">
+              <span class="work-num" aria-hidden="true">02</span>
+              <span class="work-name">E-commerce Laravel</span>
+              <span class="work-cat">Open source</span>
+              <span class="work-status">GitHub</span>
+              <svg class="work-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="work-row" href="#projet-meteo">
+              <span class="work-num" aria-hidden="true">03</span>
+              <span class="work-name">Prévisions météo</span>
+              <span class="work-cat">API & JavaScript</span>
+              <span class="work-status">GitHub</span>
+              <svg class="work-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BANDEAU TECHNOLOGIES -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>Python</span>
+          <span>HTML5</span><span>CSS3</span><span>Git</span><span>UML</span><span>SQL</span>
+        </div>
+        <div class="marquee-group">
+          <span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>Python</span>
+          <span>HTML5</span><span>CSS3</span><span>Git</span><span>UML</span><span>SQL</span>
+        </div>
+      </div>
+    </div>
+
     <!-- À PROPOS -->
     <section id="apropos" class="section" aria-labelledby="apropos-title">
+      <span class="section-aura aura-about" aria-hidden="true"></span>
       <div class="container">
-        <h2 id="apropos-title">Un développeur qui aime construire.</h2>
+        <div class="section-topline" data-reveal>
+          <p class="eyebrow">À propos <span class="slash" aria-hidden="true">/</span> 01</p>
+          <p class="topline-meta">Étudiant en informatique</p>
+        </div>
+
+        <header class="section-head" data-reveal>
+          <h2 id="apropos-title">Un développeur qui aime <span class="dim">construire.</span></h2>
+        </header>
 
         <div class="about-grid">
           <div class="about-text">
-            <p>
-              Étudiant en informatique, je développe des applications web de bout en bout : l'interface, la logique
-              côté serveur et la base de données. J'aime partir d'un besoin concret pour arriver à une solution
-              simple, rapide et agréable à utiliser.
-            </p>
-            <a href="#contact" class="link">Discutons d'un projet</a>
+            <p class="about-lead" data-words>Étudiant en informatique, je développe des applications web de bout en
+              bout : l'interface, la logique côté serveur et la base de données. J'aime partir d'un besoin concret pour
+              arriver à une solution simple, rapide et agréable à utiliser.</p>
+            <a href="#contact" class="link" data-reveal>Discutons d'un projet
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></a>
           </div>
 
-          <dl class="facts">
-            <div>
+          <dl class="facts" data-stagger>
+            <div class="fact" data-reveal>
               <dt>Formation</dt>
-              <dd>Licence en informatique</dd>
+              <dd><span class="fact-big">Licence</span><span class="fact-note">en informatique</span></dd>
             </div>
-            <div>
+            <div class="fact" data-reveal>
               <dt>Apprentissage</dt>
-              <dd>2+ ans de développement web</dd>
+              <dd><span class="fact-big"><span data-count="2">2</span><span class="plus">+</span></span><span
+                  class="fact-note">ans de développement web</span></dd>
             </div>
-            <div>
+            <div class="fact" data-reveal>
               <dt>Projets</dt>
-              <dd>4+ réalisés, dont 3 présentés ici</dd>
+              <dd><span class="fact-big"><span data-count="4">4</span><span class="plus">+</span></span><span
+                  class="fact-note">réalisés, dont 3 présentés ici</span></dd>
             </div>
           </dl>
         </div>
@@ -138,56 +265,191 @@
 
     <!-- COMPÉTENCES -->
     <section id="competences" class="section section-alt" aria-labelledby="competences-title">
+      <span class="section-aura aura-skills" aria-hidden="true"></span>
       <div class="container">
-        <h2 id="competences-title">Les technologies que j'utilise.</h2>
+        <div class="section-topline" data-reveal>
+          <p class="eyebrow">Compétences <span class="slash" aria-hidden="true">/</span> 02</p>
+          <p class="topline-meta">Interface · Back-end · Données</p>
+        </div>
 
-        <div class="skills">
-          <div class="skill-group">
-            <h3>Interface</h3>
-            <ul>
+        <header class="section-head" data-reveal>
+          <h2 id="competences-title">Les technologies <span class="dim">que j'utilise.</span></h2>
+        </header>
+
+        <div class="skills" data-stagger>
+          <article class="skill-card" data-reveal>
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18M8 9v11" />
+                </svg>
+              </span>
+              Interface
+            </h3>
+            <ul class="skill-list">
               <li><strong>HTML5</strong><span>Structure sémantique et accessible</span></li>
               <li><strong>CSS3</strong><span>Interfaces modernes et responsive</span></li>
               <li><strong>JavaScript</strong><span>Interactions et logique côté client</span></li>
             </ul>
-          </div>
+          </article>
 
-          <div class="skill-group">
-            <h3>Programmation et données</h3>
-            <ul>
+          <article class="skill-card" data-reveal>
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12" />
+                </svg>
+              </span>
+              Programmation et données
+            </h3>
+            <ul class="skill-list">
               <li><strong>PHP</strong><span>Développement back-end</span></li>
               <li><strong>Laravel</strong><span>Applications web structurées</span></li>
               <li><strong>Java</strong><span>Programmation orientée objet</span></li>
               <li><strong>Python</strong><span>Scripts et algorithmique</span></li>
               <li><strong>Bases de données</strong><span>Modélisation et gestion des données</span></li>
             </ul>
-          </div>
+          </article>
 
-          <div class="skill-group">
-            <h3>Outils et conception</h3>
-            <ul>
+          <article class="skill-card" data-reveal>
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2.5" />
+                  <circle cx="6" cy="18" r="2.5" />
+                  <circle cx="18" cy="8" r="2.5" />
+                  <path d="M6 8.5v7M18 10.5c0 3-3 2.5-6 3.5-2.4.8-3.5 1.3-4 4" />
+                </svg>
+              </span>
+              Outils et conception
+            </h3>
+            <ul class="skill-list">
               <li><strong>Git</strong><span>Suivi des versions du code</span></li>
               <li><strong>GitHub</strong><span>Hébergement du code et collaboration</span></li>
               <li><strong>UML</strong><span>Modélisation et conception de logiciels</span></li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- PROJETS -->
     <section id="projets" class="section" aria-labelledby="projets-title">
+      <span class="section-aura aura-projects" aria-hidden="true"></span>
       <div class="container">
-        <h2 id="projets-title">Quelques projets dont je suis fier.</h2>
+        <div class="section-topline" data-reveal>
+          <p class="eyebrow">Projets sélectionnés <span class="slash" aria-hidden="true">/</span> 03</p>
+          <p class="topline-meta">Applications web · 2024 — 2026</p>
+        </div>
+
+        <header class="section-head section-head-row" data-reveal>
+          <div>
+            <h2 id="projets-title">Quelques projets dont <span class="dim">je suis fier.</span></h2>
+          </div>
+          <a class="link section-head-link" href="https://github.com/styles2006-del" target="_blank" rel="noopener">Tout
+            voir sur GitHub<span class="sr-only"> (nouvel onglet)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M8 7h9v9" />
+            </svg></a>
+        </header>
+
+        <!-- GALERIE 3D -->
+        <div class="orbit-showcase" data-reveal>
+          <div class="orbit-head">
+            <p class="eyebrow">Vue 3D <span class="slash" aria-hidden="true">/</span> Interactif</p>
+            <p class="topline-meta">Glisser · Cliquer · Explorer</p>
+          </div>
+
+          <div class="orbit-stage" data-orbit role="region" aria-roledescription="carrousel"
+            aria-label="Galerie 3D des projets" aria-describedby="orbit-hint">
+            <div class="orbit-grid" aria-hidden="true"></div>
+
+            <div class="orbit-core" aria-hidden="true">
+              <span class="core-sphere"></span>
+              <span class="core-ring core-ring-a"></span>
+              <span class="core-ring core-ring-b"></span>
+            </div>
+
+            <a class="orbit-card" href="#projet-hotel" data-orbit-card>
+              <span class="orbit-card-media">
+                <img src="images/projet-hotel.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+                <span class="orbit-card-num" aria-hidden="true">01</span>
+              </span>
+              <span class="orbit-card-foot">
+                <strong>Gestion hôtelière</strong>
+                <span>Application web</span>
+              </span>
+            </a>
+
+            <a class="orbit-card" href="#projet-ecommerce" data-orbit-card>
+              <span class="orbit-card-media">
+                <img src="images/projet-ecommerce.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+                <span class="orbit-card-num" aria-hidden="true">02</span>
+              </span>
+              <span class="orbit-card-foot">
+                <strong>E-commerce Laravel</strong>
+                <span>Open source</span>
+              </span>
+            </a>
+
+            <a class="orbit-card" href="#projet-meteo" data-orbit-card>
+              <span class="orbit-card-media">
+                <img src="images/projet-meteo.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+                <span class="orbit-card-num" aria-hidden="true">03</span>
+              </span>
+              <span class="orbit-card-foot">
+                <strong>Prévisions météo</strong>
+                <span>API & JavaScript</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="orbit-controls">
+            <p class="orbit-hint" id="orbit-hint">Glissez la scène ou utilisez les flèches du clavier pour tourner,
+              cliquez sur un projet pour l'ouvrir.</p>
+            <div class="orbit-buttons">
+              <button class="orbit-btn" type="button" data-orbit-prev aria-label="Projet précédent">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <button class="orbit-btn orbit-btn-toggle" type="button" data-orbit-toggle aria-pressed="true"
+                aria-label="Rotation automatique">Pause</button>
+              <button class="orbit-btn" type="button" data-orbit-next aria-label="Projet suivant">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
 
         <div class="projects">
 
-          <article class="project">
+          <article class="project" id="projet-hotel" data-reveal>
             <a class="project-media" href="https://hotelerie.siriusdigital.tech/" target="_blank" rel="noopener"
-              tabindex="-1" aria-hidden="true">
+              tabindex="-1" aria-hidden="true" data-tilt>
+              <span class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">hotelerie.siriusdigital.tech</span>
+              </span>
               <img src="images/projet-hotel.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+              <span class="media-cta">Ouvrir le site
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg>
+              </span>
             </a>
             <div class="project-body">
-              <p class="project-kind">Application web</p>
+              <p class="project-kind"><span class="project-num" aria-hidden="true">01</span> Application web</p>
               <h3>Gestion hôtelière</h3>
               <p>Application web pour gérer les réservations, les clients et les services d'un hôtel.</p>
               <ul class="tags" aria-label="Technologies">
@@ -199,20 +461,30 @@
               </ul>
               <a class="link" href="https://hotelerie.siriusdigital.tech/" target="_blank" rel="noopener">Voir le site
                 en ligne<span class="sr-only"> (Gestion hôtelière, nouvel onglet)</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg></a>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" id="projet-ecommerce" data-reveal>
             <a class="project-media" href="https://github.com/styles2006-del/E-COMMERCE-APP-LARAVEL" target="_blank"
-              rel="noopener" tabindex="-1" aria-hidden="true">
+              rel="noopener" tabindex="-1" aria-hidden="true" data-tilt>
+              <span class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">github.com/styles2006-del/e-commerce-app-laravel</span>
+              </span>
               <img src="images/projet-ecommerce.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
+              <span class="media-cta">Voir le code
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg>
+              </span>
             </a>
             <div class="project-body">
-              <p class="project-kind">E-commerce</p>
+              <p class="project-kind"><span class="project-num" aria-hidden="true">02</span> E-commerce</p>
               <h3>Application web d'e-commerce</h3>
               <p>Application web permettant d'acheter des produits en ligne, de gérer son panier et de passer des
                 commandes.</p>
@@ -224,24 +496,25 @@
                 <li>JavaScript</li>
               </ul>
               <a class="link" href="https://github.com/styles2006-del/E-COMMERCE-APP-LARAVEL" target="_blank"
-                rel="noopener">Voir le code sur GitHub<span class="sr-only"> (Application web de météo, nouvel
+                rel="noopener">Voir le code sur GitHub<span class="sr-only"> (Application web d'e-commerce, nouvel
                   onglet)</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg></a>
             </div>
           </article>
 
-          <!-- TODO : la capture de ce projet montre une application météo, alors que le texte d'origine
-               parlait d'« AI Poster Generator ». Adapte le titre, la description et les tags si besoin,
-               et ajoute un lien (site ou GitHub) quand il existe. -->
-          <article class="project">
-            <div class="project-media" aria-hidden="true">
+          <article class="project" id="projet-meteo" data-reveal>
+            <div class="project-media" aria-hidden="true" data-tilt>
+              <span class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">github.com/styles2006-del/meteoapp</span>
+              </span>
               <img src="images/projet-meteo.webp" width="1320" height="660" loading="lazy" decoding="async" alt="">
             </div>
             <div class="project-body">
-              <p class="project-kind">Application web</p>
+              <p class="project-kind"><span class="project-num" aria-hidden="true">03</span> Application web</p>
               <h3>Prévisions météo</h3>
               <p>Application web qui affiche la météo du jour et les prévisions sur plusieurs jours pour la ville
                 recherchée, à partir des données d'OpenWeatherMap.</p>
@@ -252,12 +525,11 @@
                 <li>CSS</li>
                 <li>JavaScript</li>
               </ul>
-              <a class="link" href="https://github.com/styles2006-del/meteoApp" target="_blank"
-                rel="noopener">Voir le code sur GitHub<span class="sr-only"> (Application web d'e-commerce, nouvel
-                  onglet)</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              <a class="link" href="https://github.com/styles2006-del/meteoApp" target="_blank" rel="noopener">Voir le
+                code sur GitHub<span class="sr-only"> (Prévisions météo, nouvel onglet)</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg></a>
             </div>
           </article>
@@ -267,35 +539,47 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <span class="contact-orb orb-a" aria-hidden="true"></span>
+      <span class="contact-orb orb-b" aria-hidden="true"></span>
+
       <div class="container">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <h2 id="contact-title">Un projet, un stage ? Parlons-en.</h2>
-            <p>Disponible pour discuter d'une idée, d'un projet ou d'une opportunité de stage. Je réponds par email
-              ou par téléphone.</p>
-            <a class="btn btn-primary"
-              href="mailto:dieudonneakpassou04@gmail.com?subject=Contact%20depuis%20votre%20portfolio">Envoyer un
-              message</a>
+        <div class="section-topline" data-reveal>
+          <p class="eyebrow">Contact <span class="slash" aria-hidden="true">/</span> 04</p>
+          <p class="topline-meta">Réponse sous 24 h</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-copy" data-reveal>
+            <h2 id="contact-title">Un projet, un stage ?<br><span class="dim">Parlons-en.</span></h2>
+            <p>Disponible pour discuter d'une idée, d'un projet ou d'une opportunité de stage. Je réponds par email ou
+              par téléphone.</p>
+            <a class="btn btn-primary btn-lg"
+              href="mailto:dieudonneakpassou04@gmail.com?subject=Contact%20depuis%20votre%20portfolio" data-magnetic>
+              Envoyer un message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
+              </svg>
+            </a>
           </div>
 
-          <dl class="contact-info">
-            <div>
+          <dl class="contact-info" data-stagger>
+            <div class="contact-card" data-reveal>
               <dt>Email</dt>
               <dd><a href="mailto:dieudonneakpassou04@gmail.com">dieudonneakpassou04@gmail.com</a></dd>
             </div>
-            <div>
+            <div class="contact-card" data-reveal>
               <dt>Téléphone</dt>
               <dd><a href="tel:+22871397764">+228 71 39 77 64</a></dd>
             </div>
-            <div>
+            <div class="contact-card" data-reveal>
               <dt>GitHub</dt>
-              <dd><a href="https://github.com/styles2006-del" target="_blank"
-                  rel="noopener">github.com/styles2006-del<span class="sr-only"> (nouvel onglet)</span></a></dd>
+              <dd><a href="https://github.com/styles2006-del" target="_blank" rel="noopener">github.com/styles2006-del<span
+                    class="sr-only"> (nouvel onglet)</span></a></dd>
             </div>
-            <div>
+            <div class="contact-card" data-reveal>
               <dt>LinkedIn</dt>
-              <!-- TODO : remplace par l'URL de ton profil LinkedIn -->
               <dd><a href="https://www.linkedin.com/in/dieudonn%C3%A9-akpassou-840513412/" target="_blank"
                   rel="noopener">linkedin.com<span class="sr-only"> (nouvel onglet)</span></a></dd>
             </div>
@@ -306,11 +590,30 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> AKPASSOU Gnanta Achahame</p>
-      <a href="#accueil">Retour en haut</a>
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-wordmark">AKPASSOU<span aria-hidden="true">.</span></p>
+        <p class="footer-note">Développeur web — disponible pour de nouvelles idées.</p>
+      </div>
+
+      <div class="footer-inner">
+        <p>© <span id="year">2026</span> AKPASSOU Gnanta Achahame</p>
+        <p class="footer-credit">Conçu et développé avec attention.</p>
+        <a href="#accueil">Retour en haut
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg></a>
+      </div>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Retour en haut">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  </button>
 
   <script src="script.js" defer></script>
 </body>
